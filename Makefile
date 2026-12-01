@@ -4,21 +4,40 @@
 # CONFIGURATION
 #################
 
-# Target platform: qemu, firecracker or xen
+# The following variables are meant to be overridden according to the
+# configuration you want to build (see the comment before their default value
+# for details or their supported values):
+# - OCUKPLAT
+# - OCUKARCH
+# - OCUKCONFIGOPTS
+# - OCUKEXTRACONFIGUREFLAGS
+# - UNIKRAFT
+# - UNIKRAFTMUSL
+# and the following variables that map directly to opam's variables (using
+# capital letters except for the standard `prefix`):
+# - prefix
+# - LIB
+# - BIN
+# - SHARE
+
+# Target platform: qemu or firecracker
 OCUKPLAT ?= qemu
 # Target architecture: x86_64 or arm64
 OCUKARCH ?= x86_64
 STDARCH := $(subst arm64,aarch64,$(OCUKARCH))
 # Unikraft external libraries (musl, lwip) to include
+# Only musl is actually supported at the moment
 OCUKEXTLIBS ?= musl
 # Options for the configuration (available options: debug, 9pfs)
 OCUKCONFIGOPTS ?=
 # Extra flags for OCaml configure
 OCUKEXTRACONFIGUREFLAGS ?=
-# Shell-quoted installation prefix for OCaml
-# Note that it is meant to be interpreted in the current directory ($PWD) in the
+# The variable `prefix` can be set by the user to the absolute path of the
+# installation prefix (this is opam's `%{prefix}%` variable)
+# `OCUKPREFIX` is the shell-quoted version of it
+# (Note that it is meant to be interpreted in the current directory ($PWD) in the
 # second case, which matters in the rules that build the OCaml compiler in the
-# `ocaml` subdirectory
+# `ocaml` subdirectory)
 ifdef prefix
 OCUKPREFIX := '$(subst ','\'',$(prefix))'
 else
