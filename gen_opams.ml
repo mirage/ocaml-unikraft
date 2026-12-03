@@ -10,7 +10,7 @@ let version_ocaml_unikraft = "1.2.1"
 let bound_ocaml_unikraft = "1.2.2"
 
 (* Version for the Unikraft sources *)
-let version_unikraft_base = "0.20.0"
+let version_unikraft_base = "0.21.0"
 
 (* Version for the OCaml/Unikraft backend, etc. packages *)
 let version_unikraft_full = version_ocaml_unikraft ^ "-" ^ version_unikraft_base
@@ -160,9 +160,9 @@ depexts: [
 dev-repo: "git+https://github.com/unikraft/unikraft.git"
 url {
   src:
-    "https://github.com/mirage/unikraft/archive/refs/tags/v0.20.0.tar.gz"
+    "https://github.com/mirage/unikraft/archive/refs/tags/v0.21.0.tar.gz"
   checksum:
-    "sha256=f1e97df806acbd1a0a31ce4ca385e44ab65a1732c92199bd9ef50de4ceca7c76"
+    "sha256=7c9afd6fdfd00a5fc1c10e053d098518f55cbfb2a576648f81eb244ebb58ddab"
 }
 x-maintenance-intent: ["(latest)"]
 |})
@@ -198,9 +198,9 @@ install: [
 dev-repo: "git+https://github.com/unikraft/lib-musl.git"
 url {
   src:
-    "https://github.com/mirage/unikraft-lib-musl/archive/refs/tags/v0.20.0.tar.gz"
+    "https://github.com/mirage/unikraft-lib-musl/archive/refs/tags/v0.21.0.tar.gz"
   checksum:
-    "sha256=2599591879bb771e8b5e33c33325a804cb20e854283614908ca872807450b820"
+    "sha256=1142d776e3834aab0128b66415ac31667154b2611be2343625c030ef5a10d6fa"
 }
 extra-source "musl-1.2.3.tar.gz" {
   src: "https://www.musl-libc.org/releases/musl-1.2.3.tar.gz"
