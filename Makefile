@@ -183,8 +183,8 @@ UKMAKE := umask 0022 && \
        C="$$PWD/$(CONFIG)"
 
 # Main build rule for the dummy kernel
-$(BACKENDBUILT): $(CONFIG) | $(BEBLDLIBDIR)/Makefile $(LIB)/unikraft \
-    $(OCUKEXTLIBSDEPS) $(OCUKEXTLIBSARCHIVES)
+$(BACKENDBUILT): $(CONFIG) dummykernel/dummymain.c | $(BEBLDLIBDIR)/Makefile \
+    $(LIB)/unikraft $(OCUKEXTLIBSDEPS) $(OCUKEXTLIBSARCHIVES)
 	+$(UKMAKE) sub_make_exec=1
 	touch $@
 
@@ -447,3 +447,22 @@ distclean: clean
 # Don't remove the ocaml directory itself, to play nicer with
 # development in there
 	if [ -d ocaml ] ; then $(MAKE) -C ocaml distclean ; fi
+
+# Some phony rules to run the dummykernel with QEMU, which proved useful to
+# debug configurations and our Unikraft patches
+QEMU_CALL := \
+    qemu-system-$(STDARCH) \
+      -nographic \
+      -nodefaults \
+      -serial stdio \
+      -netdev user,id=n0,restrict=on \
+      -device virtio-net-pci,netdev=n0 \
+      -kernel $(BEBLDLIBDIR)/dummykernel_qemu-$(OCUKARCH)
+
+.PHONY: qemurun
+qemurun: $(BACKENDBUILT)
+	$(QEMU_CALL) -cpu max $(if $(filter arm64,$(OCUKARCH)),-machine virt)
+
+.PHONY: kvmrun
+kvmrun: $(BACKENDBUILT)
+	$(QEMU_CALL) --enable-kvm
