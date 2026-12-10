@@ -260,20 +260,21 @@ for it for your distribution."""
 x-maintenance-intent: ["(latest)"]
 |}
           cmd cmd cmd deb_arch pfx_arch pfx_arch pfx_arch;
-        match (!repository_layout, arch) with
-        | true, "arm64" ->
-            Printf.fprintf out
-              {|x-ci-accept-failures: [
-  "alpine-3.22"
+        if !repository_layout then
+          Printf.fprintf out
+            {|x-ci-accept-failures: [
+  "alpine-3.24"
   "centos-9"
   "centos-10"
-  "opensuse-15.6"
+  "opensuse-16.0"
+  "opensuse-16.1"
   "opensuse-tumbleweed"
-  "freebsd-14.3"
+  "freebsd-15.1"
   "macos-homebrew"
+  "cygwin-mingw"
+  "msys2-mingw"
 ]
-|}
-        | _ -> ())
+|})
 
 let backend_package arch backend =
   let short_name, long_name = backend in
@@ -322,15 +323,7 @@ build: [
   ]
 ]
 |}
-        short_name arch (prefix_arch arch);
-      if !repository_layout then
-        Printf.fprintf out
-          {|x-ci-accept-failures: [
-  "debian-11" "opensuse-15.6"
-  # Unikraft 0.20.0 is incompatible with the version of GCC in those
-  # distributions
-]
-|})
+        short_name arch (prefix_arch arch))
 
 let option_package option =
   let short_name, long_name, conflicts = option in
