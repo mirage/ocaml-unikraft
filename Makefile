@@ -439,7 +439,7 @@ opams:
 
 .PHONY: clean
 clean:
-	rm -rf _build
+	rm -rf _build examples/all/_build/ examples/simple/_build/
 	if [ -d ocaml ] ; then $(MAKE) -C ocaml clean ; fi
 
 .PHONY: distclean
